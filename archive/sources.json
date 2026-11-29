@@ -1,0 +1,54 @@
+{
+  "retrieved": "2026-11-29",
+  "userAgent": "datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)",
+  "files": [
+    {
+      "file": "summary-hbai-1994-95-2024-25-tables.ods",
+      "url": "https://assets.publishing.service.gov.uk/media/69c28ffcb920af63be1c7767/summary-hbai-1994-95-2024-25-tables.ods",
+      "bytes": 414500,
+      "sha256": "38586ace5e06ca0029f9b5345a6047c54143ee03c644a2c0553d77813ca27a21"
+    },
+    {
+      "file": "directory-of-tables-hbai-2024-2025.ods",
+      "url": "https://assets.publishing.service.gov.uk/media/69c290be7e02b81c0d1c7763/directory-of-tables-hbai-2024-2025.ods",
+      "bytes": 30875,
+      "sha256": "5de22f450860fea1aad91204181171ecc905f172a816c92c3b90b76ea22011c1"
+    },
+    {
+      "file": "pages/release.html",
+      "url": "https://www.gov.uk/government/statistics/households-below-average-income-for-financial-years-ending-1995-to-2025",
+      "bytes": 84616,
+      "sha256": "896d4fb791ee5e192b354c75435632e89ea84a056046229450bdf9b9cd6d97a3"
+    },
+    {
+      "file": "pages/analysis-report.html",
+      "url": "https://www.gov.uk/government/statistics/households-below-average-income-for-financial-years-ending-1995-to-2025/households-below-average-income-an-analysis-of-the-uk-income-distribution-fye-1995-to-fye-2025",
+      "bytes": 418347,
+      "sha256": "652e66d375a1e2558f80d05014d32e24345acbcf740d71633ae3625911bbcacd"
+    },
+    {
+      "file": "pages/methodology-report.html",
+      "url": "https://www.gov.uk/government/statistics/households-below-average-income-for-financial-years-ending-1995-to-2025/households-below-average-income-background-information-and-methodology-report-fye-2025",
+      "bytes": 829534,
+      "sha256": "81d8c13531d36e1e063244edae4f5b27e02446e15e0143de52cf93ab6d681c33"
+    },
+    {
+      "file": "pages/how-low-income-is-measured.html",
+      "url": "https://www.gov.uk/government/publications/how-low-income-is-measured",
+      "bytes": 72851,
+      "sha256": "9cc7e2ea139ad283719892cf645756546e7a942a6bdf1a5f141ebda3fc054bad"
+    },
+    {
+      "file": "pages/govuk-terms-conditions.html",
+      "url": "https://www.gov.uk/help/terms-conditions",
+      "bytes": 80624,
+      "sha256": "517697639558a611a8e7aa9d0a09877c0e66103ccf193234f0c142c955b0823c"
+    },
+    {
+      "file": "pages/open-government-licence-v3.html",
+      "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "bytes": 10450,
+      "sha256": "f5b2b9f2af63647cde889fa6c3508f5705925295b74912c68caa28dd37e64aa5"
+    }
+  ]
+}

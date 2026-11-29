@@ -1,0 +1,17 @@
+from_year,to_year,group,housing_costs,measure,percent_change,percent_change_significance,number_change,number_change_significance
+2023/24,2024/25,all_individuals,bhc,relative,0.73,not significant,611768,not significant
+2023/24,2024/25,all_individuals,bhc,absolute,-1.00,not significant,-558170,not significant
+2023/24,2024/25,all_individuals,ahc,relative,0.49,not significant,476280,not significant
+2023/24,2024/25,all_individuals,ahc,absolute,-1.36,not significant,-773726,not significant
+2023/24,2024/25,children,bhc,relative,0.45,not significant,86584,not significant
+2023/24,2024/25,children,bhc,absolute,-1.50,not significant,-198329,not significant
+2023/24,2024/25,children,ahc,relative,-0.28,not significant,-12864,not significant
+2023/24,2024/25,children,ahc,absolute,-3.01,not significant,-411473,not significant
+2023/24,2024/25,working_age_adults,bhc,relative,0.87,not significant,432065,not significant
+2023/24,2024/25,working_age_adults,bhc,absolute,-0.55,not significant,-149703,not significant
+2023/24,2024/25,working_age_adults,ahc,relative,0.46,not significant,288272,not significant
+2023/24,2024/25,working_age_adults,ahc,absolute,-0.95,not significant,-290446,not significant
+2023/24,2024/25,pensioners,bhc,relative,0.64,not significant,93119,not significant
+2023/24,2024/25,pensioners,bhc,absolute,-1.88,not significant,-210138,not significant
+2023/24,2024/25,pensioners,ahc,relative,1.55,not significant,200872,not significant
+2023/24,2024/25,pensioners,ahc,absolute,-0.71,not significant,-71807,not significant

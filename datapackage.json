@@ -1,0 +1,302 @@
+{
+  "name": "uk-poverty-hbai",
+  "title": "UK poverty rates: people in relative and absolute low income (DWP Households Below Average Income), 1994/95 to 2024/25",
+  "description": "Percentage and number of people in the UK living in households with income below 60% of the median (relative low income) and below 60% of a fixed reference-year median held constant in real terms (absolute low income), before and after housing costs, for all individuals, children, working-age adults and pensioners, for each financial year from 1994/95 to 2024/25 (Great Britain only before 2002/03). From the Department for Work and Pensions' Households Below Average Income (HBAI) summary tables published on 26 March 2026, with DWP's statistical significance flags for the latest year-on-year change. There is a break in the series at 2021/22.",
+  "status": "structured",
+  "version": "2026.3.0",
+  "licenses": [
+    {
+      "name": "OGL-UK-3.0",
+      "title": "Open Government Licence v3.0. GOV.UK: \"All content is available under the Open Government Licence v3.0, except where otherwise stated\". Attribution: Contains public sector information licensed under the Open Government Licence v3.0. Source: Department for Work and Pensions, Households Below Average Income (HBAI).",
+      "path": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Department for Work and Pensions - Households below average income: for financial years ending 1995 to 2025 (HBAI summary results tables, published 26 March 2026)",
+      "path": "https://www.gov.uk/government/statistics/households-below-average-income-for-financial-years-ending-1995-to-2025"
+    },
+    {
+      "title": "DWP - HBAI summary results tables (ODS)",
+      "path": "https://assets.publishing.service.gov.uk/media/69c28ffcb920af63be1c7767/summary-hbai-1994-95-2024-25-tables.ods"
+    },
+    {
+      "title": "DWP - Households Below Average Income: Background Information and Methodology report FYE 2025",
+      "path": "https://www.gov.uk/government/statistics/households-below-average-income-for-financial-years-ending-1995-to-2025/households-below-average-income-background-information-and-methodology-report-fye-2025"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-03-26"
+  },
+  "resources": [
+    {
+      "path": "data/low-income.csv",
+      "name": "low-income",
+      "title": "People in relative and absolute low income, by group, housing-cost basis and financial year",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "string",
+            "description": "Financial year (April to March), as DWP labels it, e.g. 2024/25.",
+            "constraints": {
+              "required": true,
+              "pattern": "^[0-9]{4}/[0-9]{2}$"
+            }
+          },
+          {
+            "name": "group",
+            "type": "string",
+            "description": "all_individuals; children (DWP: aged under 16, or 16 to 19 and not married, in a civil partnership or living with a partner, living with parents and in full-time non-advanced education or unwaged government training); working_age_adults (below State Pension age); pensioners (at or above State Pension age; 66 throughout 2024/25).",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "all_individuals",
+                "children",
+                "working_age_adults",
+                "pensioners"
+              ]
+            }
+          },
+          {
+            "name": "housing_costs",
+            "type": "string",
+            "description": "bhc: net equivalised disposable household income before housing costs; ahc: after deducting housing costs (DWP: rent gross of housing benefit, water rates and charges, mortgage interest payments, structural insurance premiums for owner occupiers, ground rent and service charges).",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "bhc",
+                "ahc"
+              ]
+            }
+          },
+          {
+            "name": "measure",
+            "type": "string",
+            "description": "relative: net equivalised disposable household income below 60% of that year's median; absolute: below 60% of the median of a fixed reference year (see absolute_reference_year), held constant in real terms.",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "relative",
+                "absolute"
+              ]
+            }
+          },
+          {
+            "name": "percent",
+            "type": "number",
+            "description": "Percentage of people in the group in low income on this measure. DWP's unrounded estimate rounded to 2 decimal places (DWP's own reports use whole percentages)."
+          },
+          {
+            "name": "number",
+            "type": "integer",
+            "description": "Number of people in the group in low income on this measure: DWP's estimate in millions, converted to people. A grossed survey estimate, not a count."
+          },
+          {
+            "name": "group_population",
+            "type": "integer",
+            "description": "Estimated number of people in the group (DWP's 'All children' etc. column), converted from millions to people."
+          },
+          {
+            "name": "geography",
+            "type": "string",
+            "description": "GB for 1994/95 to 2001/02 (Great Britain only); UK from 2002/03, when Northern Ireland was included.",
+            "constraints": {
+              "enum": [
+                "GB",
+                "UK"
+              ]
+            }
+          },
+          {
+            "name": "data_basis",
+            "type": "string",
+            "description": "survey: Family Resources Survey responses (to 2020/21); admin-linked: survey integrated with DWP and HMRC benefit and tax-credit records (from 2021/22). DWP: income data before and after the break are not comparable.",
+            "constraints": {
+              "enum": [
+                "survey",
+                "admin-linked"
+              ]
+            }
+          },
+          {
+            "name": "absolute_reference_year",
+            "type": "string",
+            "description": "For absolute measures, the year whose median sets the threshold: 2010/11 for years to 2020/21, 2024/25 for years from 2021/22 (DWP's March 2026 change). Empty for relative measures."
+          }
+        ],
+        "primaryKey": [
+          "year",
+          "group",
+          "housing_costs",
+          "measure"
+        ]
+      }
+    },
+    {
+      "path": "data/low-income-change.csv",
+      "name": "low-income-change",
+      "title": "Change from 2023/24 to 2024/25, with DWP's significance flags",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "from_year",
+            "type": "string",
+            "description": "Earlier year of the comparison."
+          },
+          {
+            "name": "to_year",
+            "type": "string",
+            "description": "Later year of the comparison."
+          },
+          {
+            "name": "group",
+            "type": "string",
+            "description": "all_individuals; children (DWP: aged under 16, or 16 to 19 and not married, in a civil partnership or living with a partner, living with parents and in full-time non-advanced education or unwaged government training); working_age_adults (below State Pension age); pensioners (at or above State Pension age; 66 throughout 2024/25).",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "all_individuals",
+                "children",
+                "working_age_adults",
+                "pensioners"
+              ]
+            }
+          },
+          {
+            "name": "housing_costs",
+            "type": "string",
+            "description": "bhc: net equivalised disposable household income before housing costs; ahc: after deducting housing costs (DWP: rent gross of housing benefit, water rates and charges, mortgage interest payments, structural insurance premiums for owner occupiers, ground rent and service charges).",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "bhc",
+                "ahc"
+              ]
+            }
+          },
+          {
+            "name": "measure",
+            "type": "string",
+            "description": "relative: net equivalised disposable household income below 60% of that year's median; absolute: below 60% of the median of a fixed reference year (see absolute_reference_year), held constant in real terms.",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "relative",
+                "absolute"
+              ]
+            }
+          },
+          {
+            "name": "percent_change",
+            "type": "number",
+            "description": "Change in percentage points, as published by DWP (rounded to 2 decimal places)."
+          },
+          {
+            "name": "percent_change_significance",
+            "type": "string",
+            "description": "DWP's flag: 'significant' ([s]) or 'not significant' ([ns]) at the 95% level.",
+            "constraints": {
+              "enum": [
+                "significant",
+                "not significant"
+              ]
+            }
+          },
+          {
+            "name": "number_change",
+            "type": "integer",
+            "description": "Change in the number of people, as published by DWP, converted from millions to people."
+          },
+          {
+            "name": "number_change_significance",
+            "type": "string",
+            "description": "DWP's flag: 'significant' ([s]) or 'not significant' ([ns]).",
+            "constraints": {
+              "enum": [
+                "significant",
+                "not significant"
+              ]
+            }
+          }
+        ],
+        "primaryKey": [
+          "from_year",
+          "to_year",
+          "group",
+          "housing_costs",
+          "measure"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "relative-ahc-chart",
+      "title": "Percentage in relative low income after housing costs, by group (break in series at 2021/22; GB only before 2002/03)",
+      "resources": [
+        "low-income"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "transform": [
+          {
+            "filter": "datum.housing_costs == 'ahc' && datum.measure == 'relative'"
+          }
+        ],
+        "mark": {
+          "type": "line",
+          "point": true
+        },
+        "encoding": {
+          "x": {
+            "field": "year",
+            "type": "ordinal",
+            "axis": {
+              "title": "Financial year",
+              "labelAngle": -45
+            }
+          },
+          "y": {
+            "field": "percent",
+            "type": "quantitative",
+            "axis": {
+              "title": "Percent below 60% of median, AHC"
+            }
+          },
+          "color": {
+            "field": "group",
+            "type": "nominal",
+            "title": "Group"
+          },
+          "tooltip": [
+            {
+              "field": "year"
+            },
+            {
+              "field": "group"
+            },
+            {
+              "field": "percent"
+            },
+            {
+              "field": "number"
+            },
+            {
+              "field": "data_basis"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
