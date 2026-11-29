@@ -1,7 +1,7 @@
 {
   "name": "uk-poverty-hbai",
   "title": "UK poverty rates: people in relative and absolute low income (DWP Households Below Average Income), 1994/95 to 2024/25",
-  "description": "Percentage and number of people in the UK living in households with income below 60% of the median (relative low income) and below 60% of a fixed reference-year median held constant in real terms (absolute low income), before and after housing costs, for all individuals, children, working-age adults and pensioners, for each financial year from 1994/95 to 2024/25 (Great Britain only before 2002/03). From the Department for Work and Pensions' Households Below Average Income (HBAI) summary tables published on 26 March 2026, with DWP's statistical significance flags for the latest year-on-year change. There is a break in the series at 2021/22.",
+  "description": "Percentage and number of people in the UK living in households with income below 60% of the median (relative low income) and below 60% of a fixed reference-year median held constant in real terms (absolute low income), before and after housing costs, for all individuals, children, working-age adults and pensioners, for each financial year from 1994/95 to 2024/25 (Great Britain only before 2002/03). From the Department for Work and Pensions' Households Below Average Income (HBAI) summary tables published on 26 March 2026, with DWP's statistical significance flags for the latest year-on-year change. There is a break in the series at 2021/22. Comparability: coverage is Great Britain through 2001/02 and the United Kingdom from 2002/03. Linking survey answers to benefit records creates a series break at 2021/22; raw levels across that break are not directly comparable. Absolute poverty additionally uses the 2010/11 reference year through 2020/21 and 2024/25 from 2021/22. This reference-year change does not apply to relative poverty. Estimates cover people living in private households. They exclude people in institutions such as nursing homes, halls of residence, barracks and prisons, and homeless people living rough or in bed-and-breakfast accommodation.",
   "status": "structured",
   "version": "2026.3.0",
   "licenses": [
@@ -34,6 +34,7 @@
       "path": "data/low-income.csv",
       "name": "low-income",
       "title": "People in relative and absolute low income, by group, housing-cost basis and financial year",
+      "description": "Published headline estimates, including 2020/21. Working-age estimates for 2020/21 are retained despite a conflict between populated source tables 1.5a/b and their cited Note 70; see README for the source-quality caveat. Comparability: coverage is Great Britain through 2001/02 and the United Kingdom from 2002/03. Linking survey answers to benefit records creates a series break at 2021/22; raw levels across that break are not directly comparable. Absolute poverty additionally uses the 2010/11 reference year through 2020/21 and 2024/25 from 2021/22. This reference-year change does not apply to relative poverty.",
       "mediatype": "text/csv",
       "format": "csv",
       "encoding": "utf-8",
@@ -51,7 +52,7 @@
           {
             "name": "group",
             "type": "string",
-            "description": "all_individuals; children (DWP: aged under 16, or 16 to 19 and not married, in a civil partnership or living with a partner, living with parents and in full-time non-advanced education or unwaged government training); working_age_adults (below State Pension age); pensioners (at or above State Pension age; 66 throughout 2024/25).",
+            "description": "Groups are all individuals, children, working-age adults and pensioners. Children are individuals aged under 16, or aged 16–19 who are neither married nor in a civil partnership nor living with a partner, live with parents or a responsible adult, and are in full-time non-advanced education or unwaged government training. Working-age adults are adults below State Pension age, excluding dependent children. Pensioners are adults at or above State Pension age, which was 66 throughout 2024/25.",
             "constraints": {
               "required": true,
               "enum": [
@@ -127,6 +128,11 @@
             "name": "absolute_reference_year",
             "type": "string",
             "description": "For absolute measures, the year whose median sets the threshold: 2010/11 for years to 2020/21, 2024/25 for years from 2021/22 (DWP's March 2026 change). Empty for relative measures."
+          },
+          {
+            "name": "source_note",
+            "type": "string",
+            "description": "Source-quality flag. Non-empty only for the four working-age 2020/21 rows: source tables 1.5a/b cite Note 70 (2020/21 data unavailable) yet publish values, which are retained as published."
           }
         ],
         "primaryKey": [
@@ -141,6 +147,7 @@
       "path": "data/low-income-change.csv",
       "name": "low-income-change",
       "title": "Change from 2023/24 to 2024/25, with DWP's significance flags",
+      "description": "DWP's published change between 2023/24 and 2024/25, both on the admin-linked UK basis; for absolute measures both years use the 2024/25 reference year.",
       "mediatype": "text/csv",
       "format": "csv",
       "encoding": "utf-8",
@@ -159,7 +166,7 @@
           {
             "name": "group",
             "type": "string",
-            "description": "all_individuals; children (DWP: aged under 16, or 16 to 19 and not married, in a civil partnership or living with a partner, living with parents and in full-time non-advanced education or unwaged government training); working_age_adults (below State Pension age); pensioners (at or above State Pension age; 66 throughout 2024/25).",
+            "description": "Groups are all individuals, children, working-age adults and pensioners. Children are individuals aged under 16, or aged 16–19 who are neither married nor in a civil partnership nor living with a partner, live with parents or a responsible adult, and are in full-time non-advanced education or unwaged government training. Working-age adults are adults below State Pension age, excluding dependent children. Pensioners are adults at or above State Pension age, which was 66 throughout 2024/25.",
             "constraints": {
               "required": true,
               "enum": [
@@ -185,7 +192,7 @@
           {
             "name": "measure",
             "type": "string",
-            "description": "relative: net equivalised disposable household income below 60% of that year's median; absolute: below 60% of the median of a fixed reference year (see absolute_reference_year), held constant in real terms.",
+            "description": "relative: net equivalised disposable household income below 60% of that year's median; absolute: below 60% of the 2024/25 median, held constant in real terms, for both 2023/24 and 2024/25. Both comparison years use the admin-linked UK basis.",
             "constraints": {
               "required": true,
               "enum": [
@@ -278,6 +285,16 @@
             "type": "nominal",
             "title": "Group"
           },
+          "detail": [
+            {
+              "field": "data_basis",
+              "type": "nominal"
+            },
+            {
+              "field": "geography",
+              "type": "nominal"
+            }
+          ],
           "tooltip": [
             {
               "field": "year"

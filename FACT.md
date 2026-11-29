@@ -1,6 +1,6 @@
 # Fact check: uk-poverty-hbai
 
-Claim (README "What stands out"): in 2024/25, 4.03 million UK children (27.4%) were in relative low income after housing costs (AHC), about twice the pensioner rate (13.9%); in 1994/95 (GB) the rates were 32% (children) and 28% (pensioners) (CSV: 32.45 and 28.11; DWP unrounded 32.446). In 2021/22 (first admin-linked year) it was 27.3% (3,950,355 children), against 4,026,597 in 2024/25: 76,242 more. From 2023/24 (27.7%) the rate fell 0.28 points (12,864 fewer children), not statistically significant on DWP's flags. DWP's chained change 2010/11 to 2024/25: 703,293 (DWP's own worked example; needs old-basis 2021/22, not in the CSVs).
+Claim (README "What stands out"): in 2024/25, 4.03 million UK children (27.4%) were in relative low income after housing costs (AHC), about twice the pensioner rate (13.9%); in 1994/95 (GB) the rates were 32% (children) and 28% (pensioners) (CSV: 32.45 and 28.11; DWP stored value approximately 32.446073). Comparability: GB through 2001/02, UK from 2002/03; series break at 2021/22 (raw levels across it are not directly comparable); the 1994/95 comparison is indicative only. The 2021/22 and 2024/25 endpoints are both on the admin-linked UK basis. In 2021/22 (first admin-linked year) it was 27.3% (3,950,355 children), against 4,026,597 in 2024/25: 76,242 more. From 2023/24 (27.7%) the rate fell 0.28 points (12,864 fewer children), not statistically significant on DWP's flags. DWP's chained change 2010/11 to 2024/25: 703,293, quoted from DWP's worked example, not computed from these CSVs (it needs an old-basis 2021/22 overlap estimate that is absent from them).
 
 Also in README: 496 rows in low-income.csv, 16 in low-income-change.csv, 31 years, none of the 16 changes significant.
 
@@ -38,5 +38,5 @@ Things to check against the source:
 - DWP's worked example (703,293; 2010/11 3,597,742; 2021/22 linked 3,950,355; 2024/25 4,026,597): `archive/pages/methodology-report.html`, section 3.2 "Guidance and example for comparisons across unlinked and administrative-linked data".
 - Absolute reference-year change (2024/25 for 2021/22 on; 2010/11 before): Note 3 on the `Notes` sheet and the analysis report, section "Update to the absolute low-income reference year".
 - "One of the two headline measures in the child poverty strategy": `archive/pages/analysis-report.html`, section 2 ("two headline metrics: relative low income after housing costs and a new deep material poverty measure").
-- The planned summer 2026 back-series update had not appeared on gov.uk on 2026-11-29 (collection content API, see PROVENANCE): worth re-checking.
+- The planned summer 2026 back-series update: PROVENANCE records that it had not appeared on 2026-11-29 (collection content API); not independently reverified offline. Worth re-checking.
 - Licence quote: GOV.UK footer and https://www.gov.uk/help/terms-conditions ("Using GOV.UK content").

@@ -97,6 +97,7 @@ function readTable(id, label, isNumber, popLabel) {
 
 const fy = (y) => { const [, a, b] = y.match(YEAR); if ((Number(a) + 1) % 100 !== Number(b)) fail(`bad year ${y}`); return Number(a); };
 const r2 = (x) => Math.round(x * 100) / 100;
+const NOTE70 = "Source table cites Note 70 (2020/21 data unavailable) but publishes this value; retained as published";
 const people = (m) => Math.round(m * 1e6);
 
 const out = [];
@@ -124,6 +125,8 @@ for (const [group, pctId, numId, pctLabel, numLabel, popLabel] of GROUPS) {
         geography: start >= 2002 ? "UK" : "GB",
         data_basis: linked ? "admin-linked" : "survey",
         absolute_reference_year: measure === "absolute" ? (linked ? "2024/25" : "2010/11") : "",
+        // Source quirk: tables 1.5a/b cite Note 70 (2020/21 data unavailable) yet hold 2020/21 values.
+        source_note: group === "working_age_adults" && year === "2020/21" ? NOTE70 : "",
       });
     }
     // Check: relative = absolute in each reference year.

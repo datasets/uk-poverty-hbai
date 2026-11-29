@@ -2,7 +2,7 @@
 
 All files retrieved on 2026-11-29 by `scripts/fetch.mjs` with the User-Agent `datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)`. Publisher: Department for Work and Pensions (DWP), via GOV.UK. `sources.json` lists the same files.
 
-The release was found through the GOV.UK content API (`https://www.gov.uk/api/content/government/collections/households-below-average-income-hbai--2`), which lists it as the latest HBAI release: "Households below average income: for financial years ending 1995 to 2025", first published 2026-03-26T09:30:00Z, with no later change notes. No later HBAI release or back-series update appeared in the collection on 2026-11-29.
+The release was found through the GOV.UK content API (`https://www.gov.uk/api/content/government/collections/households-below-average-income-hbai--2`), which lists it as the latest HBAI release: "Households below average income: for financial years ending 1995 to 2025", first published 2026-03-26T09:30:00Z, with no later change notes. No later HBAI release or back-series update appeared in the collection on 2026-11-29. This is the recorded observation; the API response itself is not archived and was not independently reverified offline.
 
 | File | URL | Bytes | sha256 |
 |---|---|---|---|
