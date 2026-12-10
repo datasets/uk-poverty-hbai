@@ -1,3 +1,7 @@
+DWP estimates of relative and absolute low income, before and after housing costs, by age group. Frozen HBAI release, March 2026. Great Britain only before 2002/03; series break at 2021/22. Absolute poverty reference years differ across the break.
+
+## Coverage and sources
+
 How many people in the UK live in poverty, on the government's own headline measures: the percentage and number of people in households with income below 60% of the median, from the Department for Work and Pensions' (DWP) Households Below Average Income (HBAI) statistics. Relative low income (below 60% of that year's median) and absolute low income (below 60% of a fixed reference year's median, held constant in real terms), before and after housing costs, for all individuals, children, working-age adults and pensioners, for every financial year from 1994/95 to 2024/25. Great Britain only before 2002/03, the United Kingdom from then on.
 
 This is a frozen snapshot of the HBAI release published on 26 March 2026 (data to 2024/25), taken on 2026-11-29. DWP's next annual release is due in March 2027 and is not included.
