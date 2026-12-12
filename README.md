@@ -1,4 +1,4 @@
-DWP estimates of relative and absolute low income, before and after housing costs, by age group. Frozen HBAI release, March 2026. Great Britain only before 2002/03; series break at 2021/22. Absolute poverty reference years differ across the break.
+More than a quarter of UK children, about 4 million, live in relative poverty, twice the rate for pensioners. Official estimates of relative and absolute poverty for children, working-age adults and pensioners, before and after housing costs, from 1994/95 to 2024/25, from the Department for Work and Pensions.
 
 ## Coverage and sources
 

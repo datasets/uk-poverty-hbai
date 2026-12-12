@@ -1,7 +1,7 @@
 {
   "name": "uk-poverty-hbai",
-  "title": "UK Relative and Absolute Poverty Rates, 1994/95–2024/25",
-  "description": "DWP estimates of relative and absolute low income, before and after housing costs, by age group. Frozen HBAI release, March 2026. Great Britain only before 2002/03; series break at 2021/22. Absolute poverty reference years differ across the break.",
+  "title": "UK Poverty Rates for Children, Adults and Pensioners",
+  "description": "More than a quarter of UK children, about 4 million, live in relative poverty, twice the rate for pensioners. Official estimates of relative and absolute poverty for children, working-age adults and pensioners, before and after housing costs, from 1994/95 to 2024/25, from the Department for Work and Pensions.",
   "status": "structured",
   "version": "2026.3.0",
   "licenses": [
@@ -247,7 +247,7 @@
   "views": [
     {
       "name": "relative-ahc-chart",
-      "title": "Percentage in relative low income after housing costs, by group (break in series at 2021/22; GB only before 2002/03)",
+      "title": "UK children are now twice as likely as pensioners to live in poverty",
       "resources": [
         "low-income"
       ],
@@ -257,63 +257,106 @@
         "height": 340,
         "transform": [
           {
-            "filter": "datum.housing_costs == 'ahc' && datum.measure == 'relative'"
+            "filter": "datum.housing_costs == 'ahc' && datum.measure == 'relative' && (datum.group == 'children' || datum.group == 'pensioners')"
+          },
+          {
+            "calculate": "datum.group == 'children' ? 'Children' : 'Pensioners'",
+            "as": "Group"
           }
         ],
-        "mark": {
-          "type": "line",
-          "point": true
-        },
-        "encoding": {
-          "x": {
-            "field": "year",
-            "type": "ordinal",
-            "axis": {
-              "title": "Financial year",
-              "labelAngle": -45
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2
+            },
+            "encoding": {
+              "x": {
+                "field": "year",
+                "type": "ordinal",
+                "axis": {
+                  "title": null,
+                  "labelAngle": 0,
+                  "values": [
+                    "1994/95",
+                    "2000/01",
+                    "2005/06",
+                    "2010/11",
+                    "2015/16",
+                    "2020/21",
+                    "2024/25"
+                  ]
+                }
+              },
+              "y": {
+                "field": "percent",
+                "type": "quantitative",
+                "scale": {
+                  "domain": [
+                    0,
+                    40
+                  ]
+                },
+                "axis": {
+                  "title": "In relative poverty (%)"
+                }
+              },
+              "color": {
+                "field": "Group",
+                "type": "nominal",
+                "scale": {
+                  "domain": [
+                    "Children",
+                    "Pensioners"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#8b929d"
+                  ]
+                },
+                "legend": {
+                  "title": null,
+                  "orient": "top-right"
+                }
+              },
+              "detail": [
+                {
+                  "field": "data_basis",
+                  "type": "nominal"
+                },
+                {
+                  "field": "geography",
+                  "type": "nominal"
+                }
+              ],
+              "tooltip": [
+                {
+                  "field": "year",
+                  "type": "ordinal",
+                  "title": "Year"
+                },
+                {
+                  "field": "Group",
+                  "type": "nominal"
+                },
+                {
+                  "field": "percent",
+                  "type": "quantitative",
+                  "format": ".1f",
+                  "title": "In relative poverty (%)"
+                },
+                {
+                  "field": "number",
+                  "type": "quantitative",
+                  "format": ",",
+                  "title": "People"
+                }
+              ]
             }
-          },
-          "y": {
-            "field": "percent",
-            "type": "quantitative",
-            "axis": {
-              "title": "Percent below 60% of median, AHC"
-            }
-          },
-          "color": {
-            "field": "group",
-            "type": "nominal",
-            "title": "Group"
-          },
-          "detail": [
-            {
-              "field": "data_basis",
-              "type": "nominal"
-            },
-            {
-              "field": "geography",
-              "type": "nominal"
-            }
-          ],
-          "tooltip": [
-            {
-              "field": "year"
-            },
-            {
-              "field": "group"
-            },
-            {
-              "field": "percent"
-            },
-            {
-              "field": "number"
-            },
-            {
-              "field": "data_basis"
-            }
-          ]
-        }
-      }
+          }
+        ]
+      },
+      "description": "Share of children and of pensioners in households below 60% of median income after housing costs. Great Britain only before 2002/03; the survey method changed in 2021/22, so levels either side of that break are not directly comparable."
     }
   ]
 }
